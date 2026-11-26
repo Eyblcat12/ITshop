@@ -3,6 +3,9 @@
 Đồ án môn **Lập trình Web** – Học viện Công nghệ Bưu chính Viễn thông cơ sở TP.HCM
 Đề tài số 3: **Xây dựng website bán hàng** (thiết bị điện tử).
 
+**Demo online:** https://itshop-ptit.vercel.app · Trang quản trị: https://itshop-ptit.vercel.app/admin
+(API: https://itshop-api.onrender.com/api – gói free, lần truy cập đầu có thể mất ~1 phút để khởi động)
+
 | Thành viên | MSSV |
 |---|---|
 | Trần Tấn Nhật | N23DCAT053 |
