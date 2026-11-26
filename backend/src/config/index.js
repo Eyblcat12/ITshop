@@ -12,6 +12,10 @@ const config = {
     name: process.env.DB_NAME || 'itshop',
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
+    // MySQL trên cloud (Aiven, TiDB...) bắt buộc kết nối SSL
+    ssl: process.env.DB_SSL === 'true',
+    // Nội dung file CA certificate (nếu có) để kiểm tra chứng chỉ server
+    sslCa: process.env.DB_SSL_CA ? process.env.DB_SSL_CA.replace(/\\n/g, '\n') : '',
   },
 
   jwt: {

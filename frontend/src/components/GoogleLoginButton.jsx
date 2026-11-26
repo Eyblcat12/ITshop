@@ -5,13 +5,12 @@ import toast from 'react-hot-toast';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
-const enabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
+// Chưa cấu hình Client ID thì không hiện nút Google
+export const googleEnabled = Boolean(import.meta.env.VITE_GOOGLE_CLIENT_ID);
 
 export default function GoogleLoginButton({ onSuccess }) {
   const { saveSession } = useAuth();
-  if (!enabled) {
-    return <p className="small text-secondary text-center mb-0">(Đăng nhập Google: cần cấu hình VITE_GOOGLE_CLIENT_ID)</p>;
-  }
+  if (!googleEnabled) return null;
 
   const handleSuccess = async (response) => {
     try {

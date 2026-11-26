@@ -157,7 +157,9 @@ Nếu để trống, nội dung email được in ra console của backend (ti�
 
 ## Triển khai lên hosting
 
-Một cách miễn phí / rẻ:
+Hướng dẫn chi tiết từng bước (Aiven + Render + Vercel, miễn phí): [docs/DEPLOY.md](docs/DEPLOY.md).
+
+Tóm tắt:
 
 1. **Database**: tạo MySQL trên Railway / Aiven / TiDB Cloud, lấy host, port, user, password.
 2. **Backend** → Render (Web Service) hoặc Railway:

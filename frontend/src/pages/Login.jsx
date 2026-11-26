@@ -4,7 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api, { errorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
-import GoogleLoginButton from '../components/GoogleLoginButton';
+import GoogleLoginButton, { googleEnabled } from '../components/GoogleLoginButton';
 
 export default function Login() {
   const { saveSession } = useAuth();
@@ -49,8 +49,12 @@ export default function Login() {
               Đăng nhập
             </button>
           </form>
-          <div className="text-center text-secondary small my-3">hoặc</div>
-          <GoogleLoginButton onSuccess={() => navigate(redirect)} />
+          {googleEnabled && (
+            <>
+              <div className="text-center text-secondary small my-3">hoặc</div>
+              <GoogleLoginButton onSuccess={() => navigate(redirect)} />
+            </>
+          )}
           <p className="text-center small mt-4 mb-0">Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
         </div>
       </div>

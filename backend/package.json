@@ -4,6 +4,9 @@
   "description": "Backend API cho website bán hàng điện tử ITshop",
   "main": "src/server.js",
   "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
