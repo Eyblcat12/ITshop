@@ -27,6 +27,8 @@ export default function Footer() {
               <li><Link className="link-secondary" to="/about">Giới thiệu</Link></li>
               <li><Link className="link-secondary" to="/about#team">Đội ngũ</Link></li>
               <li><Link className="link-secondary" to="/contact">Liên hệ</Link></li>
+              <li><Link className="link-secondary" to="/privacy">Chính sách bảo mật</Link></li>
+              <li><Link className="link-secondary" to="/terms">Điều khoản sử dụng</Link></li>
             </ul>
           </div>
           <div className="col-md-4">

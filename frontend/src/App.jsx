@@ -24,6 +24,7 @@ import Premium from './pages/Premium';
 import PaymentMock from './pages/PaymentMock';
 import PaymentResult from './pages/PaymentResult';
 import NotFound from './pages/NotFound';
+import Policy from './pages/Policy';
 
 import AdminLogin from './pages/admin/AdminLogin';
 import Dashboard from './pages/admin/Dashboard';
@@ -60,6 +61,8 @@ export default function App() {
         <Route path="/premium" element={<Premium />} />
         <Route path="/payment/mock" element={<PaymentMock />} />
         <Route path="/payment/result" element={<PaymentResult />} />
+        <Route path="/privacy" element={<Policy type="privacy" />} />
+        <Route path="/terms" element={<Policy type="terms" />} />
         {/* Cần đăng nhập */}
         <Route element={<RequireAuth />}>
           <Route path="/profile" element={<Profile />} />
