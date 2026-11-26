@@ -6,12 +6,13 @@ const config = {
   clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
   serverUrl: process.env.SERVER_URL || 'http://localhost:5000',
 
+  // .trim() để bỏ dấu cách / xuống dòng thừa khi copy-paste biến môi trường trên hosting
   db: {
-    host: process.env.DB_HOST || 'localhost',
+    host: (process.env.DB_HOST || 'localhost').trim(),
     port: Number(process.env.DB_PORT) || 3306,
-    name: process.env.DB_NAME || 'itshop',
-    user: process.env.DB_USER || 'root',
-    password: process.env.DB_PASSWORD || '',
+    name: (process.env.DB_NAME || 'itshop').trim(),
+    user: (process.env.DB_USER || 'root').trim(),
+    password: (process.env.DB_PASSWORD || '').trim(),
     // MySQL trên cloud (Aiven, TiDB...) bắt buộc kết nối SSL
     ssl: process.env.DB_SSL === 'true',
     // Nội dung file CA certificate (nếu có) để kiểm tra chứng chỉ server
