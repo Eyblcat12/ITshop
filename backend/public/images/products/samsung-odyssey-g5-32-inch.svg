@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="280" r="210" fill="#4f46e5" opacity="0.08"/>
+  
+    <rect x="100" y="130" width="400" height="250" rx="12" fill="#111827"/>
+    <rect x="114" y="144" width="372" height="222" rx="4" fill="url(#screen)"/>
+    <rect x="280" y="380" width="40" height="60" fill="#4b5563"/>
+    <rect x="210" y="435" width="180" height="16" rx="8" fill="#374151"/>
+  <text x="300" y="505" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">Samsung Odyssey G5 32</text>
+  <text x="300" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#0f172a" text-anchor="middle">inch</text>
+  <text x="300" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#4f46e5" text-anchor="middle" letter-spacing="4">SAMSUNG</text>
+</svg>

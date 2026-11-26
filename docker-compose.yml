@@ -1,0 +1,63 @@
+# Chạy toàn bộ hệ thống: docker compose up -d --build
+# - Website:  http://localhost:8080
+# - API:      http://localhost:5000/api
+# - MySQL:    localhost:3307 (user root / mật khẩu trong DB_PASSWORD)
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: itshop-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-123456}
+      MYSQL_DATABASE: itshop
+      TZ: Asia/Ho_Chi_Minh
+    command: ["mysqld", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD:-123456}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    container_name: itshop-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      PORT: 5000
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: itshop
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD:-123456}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:8080}
+      SERVER_URL: ${SERVER_URL:-http://localhost:8080}
+    ports:
+      - "5000:5000"
+    volumes:
+      - uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+    container_name: itshop-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  mysql_data:
+  uploads:

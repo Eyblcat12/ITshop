@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fafc"/><stop offset="1" stop-color="#e2e8f0"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#db2777"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="280" r="210" fill="#f97316" opacity="0.08"/>
+  
+    <rect x="215" y="110" width="170" height="340" rx="30" fill="#111827"/>
+    <rect x="227" y="125" width="146" height="310" rx="22" fill="url(#screen)"/>
+    <rect x="275" y="133" width="50" height="12" rx="6" fill="#111827"/>
+  <text x="300" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#0f172a" text-anchor="middle">iPhone 15 Pro Max 256GB</text>
+  
+  <text x="300" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#f97316" text-anchor="middle" letter-spacing="4">APPLE</text>
+</svg>

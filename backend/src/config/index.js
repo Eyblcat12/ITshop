@@ -1,0 +1,45 @@
+// Đọc biến môi trường từ file .env và gom vào 1 object config dùng chung
+require('dotenv').config();
+
+const config = {
+  port: Number(process.env.PORT) || 5000,
+  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  serverUrl: process.env.SERVER_URL || 'http://localhost:5000',
+
+  db: {
+    host: process.env.DB_HOST || 'localhost',
+    port: Number(process.env.DB_PORT) || 3306,
+    name: process.env.DB_NAME || 'itshop',
+    user: process.env.DB_USER || 'root',
+    password: process.env.DB_PASSWORD || '',
+  },
+
+  jwt: {
+    secret: process.env.JWT_SECRET || 'itshop_dev_secret',
+    expiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  },
+
+  mail: {
+    host: process.env.MAIL_HOST,
+    port: Number(process.env.MAIL_PORT) || 587,
+    user: process.env.MAIL_USER,
+    pass: process.env.MAIL_PASS,
+    from: process.env.MAIL_FROM || 'ITshop <no-reply@itshop.local>',
+  },
+
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+
+  vnpay: {
+    tmnCode: process.env.VNP_TMN_CODE || '',
+    hashSecret: process.env.VNP_HASH_SECRET || '',
+    url: process.env.VNP_URL || 'https://sandbox.vnpayment.vn/paymentv2/vpcpay.html',
+  },
+
+  premium: {
+    price: Number(process.env.PREMIUM_PRICE) || 99000,
+    days: Number(process.env.PREMIUM_DAYS) || 30,
+    discountPercent: Number(process.env.PREMIUM_DISCOUNT_PERCENT) || 5,
+  },
+};
+
+module.exports = config;
