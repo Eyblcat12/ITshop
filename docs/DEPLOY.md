@@ -60,8 +60,20 @@ Biến này dùng cho CORS (cho phép frontend gọi API), link trong email và 
   `GOOGLE_CLIENT_ID` (Render) và `VITE_GOOGLE_CLIENT_ID` (Vercel → phải **Redeploy** frontend vì biến `VITE_` được gắn lúc build).
 - **VNPay**: điền `VNP_TMN_CODE`, `VNP_HASH_SECRET` trên Render. VNPay sẽ redirect về `SERVER_URL/api/payments/vnpay-return`.
 
+## Bảo mật khi chạy public
+
+Mật khẩu demo (`admin123`, `staff123`, `123456`) được ghi công khai trong README, nên trên hosting backend tự bảo vệ:
+
+| Cơ chế | Hoạt động |
+|---|---|
+| Tài khoản demo | Khi khởi động, nếu `SERVER_URL` không phải localhost và tài khoản demo vẫn dùng mật khẩu mặc định → **tự khoá**. Đặt biến `ADMIN_PASSWORD`, `STAFF_PASSWORD`, `DEMO_CUSTOMER_PASSWORD` (≥ 8 ký tự) trên Render để đổi mật khẩu và mở lại. |
+| Chống dò mật khẩu | Đăng nhập / đăng ký / quên mật khẩu / liên hệ: tối đa 20 lần mỗi 15 phút mỗi IP. Toàn bộ API: 300 request/phút/IP. |
+| Thanh toán giả lập | Chỉ bật khi chạy localhost (hoặc đặt `ALLOW_MOCK_PAYMENT=true`). Trên hosting chưa có VNPay thì chỉ cho thanh toán COD. |
+| Header bảo mật | `helmet` (X-Content-Type-Options, HSTS, ...). |
+
+Tạm dừng web: Render → service → Settings → **Suspend Web Service** (bật lại bằng **Resume Web Service**).
+
 ## Lưu ý
 
-- Đổi mật khẩu tài khoản demo `admin@itshop.vn` sau khi deploy.
 - Ổ đĩa của Render free bị xoá khi khởi động lại, nên **ảnh upload sẽ mất**. Khi thêm sản phẩm trên hosting, hãy dán link ảnh thay vì upload file. Ảnh của dữ liệu mẫu nằm sẵn trong repo nên không bị mất.
 - Mỗi lần `git push` lên nhánh `main`, Render và Vercel tự deploy lại.

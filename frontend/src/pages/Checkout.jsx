@@ -15,6 +15,7 @@ export default function Checkout() {
     customerName: '', phone: '', email: '', address: '', note: '', paymentMethod: 'COD',
   });
   const [premiumPercent, setPremiumPercent] = useState(0);
+  const [onlinePayment, setOnlinePayment] = useState(true); // false khi server chưa có cổng thanh toán
   const [submitting, setSubmitting] = useState(false);
 
   // Tự điền thông tin nếu đã đăng nhập
@@ -27,7 +28,10 @@ export default function Checkout() {
   }, [user]);
 
   useEffect(() => {
-    if (user?.isPremium) api.get('/payments/premium-info').then((r) => setPremiumPercent(r.data.discountPercent));
+    api.get('/payments/premium-info').then((r) => {
+      if (user?.isPremium) setPremiumPercent(r.data.discountPercent);
+      setOnlinePayment(r.data.gateway !== 'none');
+    });
   }, [user]);
 
   if (items.length === 0 && !submitting) return <Navigate to="/cart" replace />;
@@ -99,7 +103,7 @@ export default function Checkout() {
               {[
                 { value: 'COD', icon: 'cash-coin', label: 'Thanh toán khi nhận hàng (COD)' },
                 { value: 'VNPAY', icon: 'credit-card-2-front', label: 'Thanh toán online qua VNPay (ATM / Visa / QR)' },
-              ].map((m) => (
+              ].filter((m) => m.value === 'COD' || onlinePayment).map((m) => (
                 <label key={m.value} className={`d-flex align-items-center border rounded p-3 mb-2 ${form.paymentMethod === m.value ? 'border-primary bg-primary-subtle' : ''}`} style={{ cursor: 'pointer' }}>
                   <input type="radio" className="form-check-input me-3 mt-0" name="paymentMethod" value={m.value} checked={form.paymentMethod === m.value} onChange={onChange} />
                   <i className={`bi bi-${m.icon} fs-4 me-2 text-primary`} />

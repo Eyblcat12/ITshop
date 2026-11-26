@@ -98,7 +98,8 @@ Reset lại dữ liệu mẫu: `cd backend && npm run seed` (**xoá toàn bộ d
 | Khách hàng Premium | an.nguyen@gmail.com | 123456 |
 | Khách hàng thường | binh.tran@gmail.com | 123456 |
 
-> Đổi mật khẩu các tài khoản này trước khi triển khai lên hosting thật.
+> Các mật khẩu trên chỉ dùng khi chạy local. Trên hosting, tài khoản demo tự bị khoá cho tới khi đặt
+> mật khẩu mới qua biến môi trường `ADMIN_PASSWORD`, `STAFF_PASSWORD`, `DEMO_CUSTOMER_PASSWORD` – xem [docs/DEPLOY.md](docs/DEPLOY.md#bảo-mật-khi-chạy-public).
 
 ## Chức năng
 

@@ -7,7 +7,7 @@ const {
 } = require('../models');
 const { AppError, asyncHandler, getPaging, pagedResult } = require('../utils/helpers');
 const mail = require('../services/mail');
-const { createPaymentForOrder } = require('./payment.controller');
+const { createPaymentForOrder, ensureGateway } = require('./payment.controller');
 
 // Trạng thái kế tiếp hợp lệ của từng trạng thái (quy trình xử lý đơn)
 const NEXT_STATUS = {
@@ -41,6 +41,7 @@ const createOrder = asyncHandler(async (req, res) => {
   if (!/^0\d{9,10}$/.test(phone)) throw new AppError(400, 'Số điện thoại không hợp lệ');
   if (!Array.isArray(items) || items.length === 0) throw new AppError(400, 'Giỏ hàng đang trống');
   if (!['COD', 'VNPAY'].includes(paymentMethod)) throw new AppError(400, 'Phương thức thanh toán không hợp lệ');
+  if (paymentMethod === 'VNPAY') ensureGateway(); // kiểm tra trước khi tạo đơn
 
   // 2. Dùng transaction: tạo đơn + trừ tồn kho phải thành công cùng nhau, lỗi thì huỷ hết
   const result = await sequelize.transaction(async (t) => {

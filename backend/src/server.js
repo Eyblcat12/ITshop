@@ -3,6 +3,7 @@ const app = require('./app');
 const config = require('./config');
 const { sequelize, Role } = require('./models');
 const { seed } = require('./seed');
+const { secureDefaultAccounts } = require('./services/security');
 
 async function connectWithRetry(retries = 15) {
   for (let i = 1; i <= retries; i++) {
@@ -26,6 +27,7 @@ async function start() {
     console.log('Database trống -> tạo dữ liệu mẫu...');
     await seed();
   }
+  await secureDefaultAccounts(); // không để mật khẩu demo công khai trên website thật
   app.listen(config.port, () => console.log(`ITshop API chạy tại http://localhost:${config.port}`));
 }
 

@@ -56,7 +56,9 @@ export default function Premium() {
                 {user?.isPremium && (
                   <div className="alert alert-success small py-2">Bạn đang là Premium đến <b>{formatDate(user.premiumUntil, false)}</b>. Mua thêm sẽ được cộng dồn.</div>
                 )}
-                {user ? (
+                {info.gateway === 'none' ? (
+                  <div className="alert alert-secondary small mb-0">Thanh toán online đang tạm ngưng, vui lòng quay lại sau.</div>
+                ) : user ? (
                   <button type="button" className="btn btn-warning btn-lg w-100 fw-semibold" onClick={handleBuy} disabled={loading}>
                     {loading && <span className="spinner-border spinner-border-sm me-2" />}
                     {user.isPremium ? 'Gia hạn Premium' : 'Nâng cấp ngay'}
@@ -65,7 +67,8 @@ export default function Premium() {
                   <Link to="/login?redirect=/premium" className="btn btn-warning btn-lg w-100">Đăng nhập để nâng cấp</Link>
                 )}
                 <div className="small text-secondary mt-2">
-                  Thanh toán qua {info.gateway === 'vnpay' ? 'VNPay' : 'VNPay (chế độ giả lập)'}
+                  {info.gateway === 'vnpay' && 'Thanh toán qua VNPay'}
+                  {info.gateway === 'mock' && 'Thanh toán qua VNPay (chế độ giả lập)'}
                 </div>
               </div>
             </div>

@@ -11,6 +11,15 @@ const { AppError, asyncHandler } = require('../utils/helpers');
 const newTxnRef = (prefix) => `${prefix}${Date.now()}${crypto.randomBytes(2).toString('hex')}`;
 const clientIp = (req) => (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '127.0.0.1').split(',')[0].replace('::ffff:', '');
 
+// Cổng thanh toán đang dùng: vnpay (thật), mock (giả lập, chỉ khi chạy local) hoặc none (chưa có)
+const gateway = () => {
+  if (vnpay.isConfigured()) return 'vnpay';
+  return config.allowMockPayment ? 'mock' : 'none';
+};
+const ensureGateway = () => {
+  if (gateway() === 'none') throw new AppError(400, 'Thanh toán online đang tạm ngưng, vui lòng chọn thanh toán khi nhận hàng (COD)');
+};
+
 // Tạo URL thanh toán: VNPay thật hoặc trang giả lập
 function buildPaymentUrl(payment, orderInfo, req) {
   if (vnpay.isConfigured()) {
@@ -64,11 +73,12 @@ const premiumInfo = (req, res) => res.json({
   price: config.premium.price,
   days: config.premium.days,
   discountPercent: config.premium.discountPercent,
-  gateway: vnpay.isConfigured() ? 'vnpay' : 'mock',
+  gateway: gateway(),
 });
 
 // POST /api/payments/premium  - tạo giao dịch nâng cấp Premium
 const createPremiumPayment = asyncHandler(async (req, res) => {
+  ensureGateway();
   const payment = await Payment.create({
     type: 'premium', txnRef: newTxnRef('PR'), amount: config.premium.price, userId: req.user.id,
   });
@@ -82,6 +92,7 @@ const payOrderAgain = asyncHandler(async (req, res) => {
   if (order.paymentMethod !== 'VNPAY' || order.paymentStatus === 'paid' || order.status === 'cancelled') {
     throw new AppError(400, 'Đơn hàng không cần thanh toán');
   }
+  ensureGateway();
   res.json({ paymentUrl: await createPaymentForOrder(order, req) });
 });
 
@@ -114,7 +125,7 @@ const vnpayIpn = asyncHandler(async (req, res) => {
 
 // POST /api/payments/mock-confirm  - chỉ dùng khi chưa cấu hình VNPay
 const mockConfirm = asyncHandler(async (req, res) => {
-  if (vnpay.isConfigured()) throw new AppError(400, 'Đã cấu hình VNPay, không dùng thanh toán giả lập');
+  if (gateway() !== 'mock') throw new AppError(403, 'Thanh toán giả lập không được phép trên hệ thống này');
   const payment = await Payment.findOne({ where: { txnRef: req.body.txnRef || '' } });
   if (!payment) throw new AppError(404, 'Không tìm thấy giao dịch');
   await applyPaymentResult(payment, Boolean(req.body.success), { bankCode: 'MOCK', transactionNo: `MOCK${Date.now()}` });
@@ -122,5 +133,7 @@ const mockConfirm = asyncHandler(async (req, res) => {
 });
 
 module.exports = {
+  gateway,
+  ensureGateway,
   createPaymentForOrder, premiumInfo, createPremiumPayment, payOrderAgain, vnpayReturn, vnpayIpn, mockConfirm,
 };
